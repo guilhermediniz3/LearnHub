@@ -10,25 +10,57 @@ import {
   Stack,
   Group,
   SimpleGrid,
+  useMantineColorScheme,
+  ActionIcon,
+  Box,
 } from '@mantine/core';
-
+import { IconSun, IconMoon } from '@tabler/icons-react';
+import { useLocalStorage } from '@mantine/hooks';
 import mecanicoImage from "../../assets/imagens/mecanico-verificar-o-nivel-de-oleo-no-motor-carro.jpg"; 
 
 export default function Login() {
+  const { colorScheme, toggleColorScheme } = useMantineColorScheme();
+  const isDark = colorScheme === 'dark';
+  
+  const [keepConnected, setKeepConnected] = useLocalStorage({
+    key: 'keep-connected',
+    defaultValue: false,
+  });
+
   return (
     <SimpleGrid
       cols={{ base: 1, sm: 2 }} 
       spacing={0}
       h="100vh" 
-      style={{ overflow: 'hidden' }}
+      style={{ 
+        overflow: 'hidden',
+        backgroundColor: isDark ? '#1a1b1e' : '#f5f6fa',
+        transition: 'background-color 0.3s ease',
+      }}
     >
+      {/* Botão de toggle dark/light no canto superior direito */}
+      <ActionIcon
+        variant="subtle"
+        size="lg"
+        onClick={toggleColorScheme}
+        style={{
+          position: 'absolute',
+          top: 20,
+          right: 20,
+          zIndex: 1000,
+          color: isDark ? '#fff' : '#000',
+        }}
+      >
+        {isDark ? <IconSun size="1.2rem" /> : <IconMoon size="1.2rem" />}
+      </ActionIcon>
+
       {/* Coluna da Esquerda: Formulário de login */}
-      <div
+      <Box
         style={{
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: '#f5f6fa',
+          backgroundColor: 'transparent',
         }}
       >
         <Paper
@@ -36,13 +68,14 @@ export default function Login() {
           radius="md"
           p="xl"
           withBorder
-          // Aumente o valor negativo de marginTop para mover o formulário mais 7cm para cima.
-          // Tente um valor em torno de -530px.
           style={{
             maxWidth: 500,
             minWidth: 320,
             width: '100%',
-            marginTop: '-530px', // Aumente este valor até atingir a posição desejada
+            marginTop: '-530px',
+            backgroundColor: isDark ? '#2d2d30' : '#fff',
+            borderColor: isDark ? '#373a40' : '#dee2e6',
+            transition: 'all 0.3s ease',
           }}
         >
           <Title 
@@ -50,17 +83,18 @@ export default function Login() {
             ta="center" 
             fw={700}
             mb="lg"
-            c="blue"
+            c={isDark ? 'blue.4' : 'blue.7'}
           >
             LearnHub
           </Title>
 
-          <Title order={2} 
-          ta="center" 
-          mb="lg"
-          c="blue"
+          <Title 
+            order={2} 
+            ta="center" 
+            mb="lg"
+            c={isDark ? 'blue.4' : 'blue.7'}
           >
-           Treinamentos
+            Treinamentos
           </Title>
 
           <Stack>
@@ -70,6 +104,16 @@ export default function Login() {
               size="md"
               radius="md"
               required
+              styles={{
+                label: {
+                  color: isDark ? '#e9ecef' : '#495057',
+                },
+                input: {
+                  backgroundColor: isDark ? '#25262b' : '#fff',
+                  borderColor: isDark ? '#373a40' : '#ced4da',
+                  color: isDark ? '#e9ecef' : '#495057',
+                },
+              }}
             />
             <PasswordInput
               label="Senha"
@@ -77,28 +121,61 @@ export default function Login() {
               size="md"
               radius="md"
               required
+              styles={{
+                label: {
+                  color: isDark ? '#e9ecef' : '#495057',
+                },
+                input: {
+                  backgroundColor: isDark ? '#25262b' : '#fff',
+                  borderColor: isDark ? '#373a40' : '#ced4da',
+                  color: isDark ? '#e9ecef' : '#495057',
+                },
+                innerInput: {
+                  color: isDark ? '#e9ecef' : '#495057',
+                },
+              }}
             />
             <Group justify="space-between" mt="xs">
-              <Checkbox label="Mantenha-me conectado" />
-              <Anchor href="#" size="sm" onClick={(e) => e.preventDefault()}>
-                Esqueceu sua senha ?
+              <Checkbox 
+                label="Mantenha-me conectado" 
+                checked={keepConnected}
+                onChange={(event) => setKeepConnected(event.currentTarget.checked)}
+                styles={{
+                  label: {
+                    color: isDark ? '#e9ecef' : '#495057',
+                  },
+                }}
+              />
+              <Anchor 
+                href="#" 
+                size="sm" 
+                onClick={(e) => e.preventDefault()}
+                c={isDark ? 'blue.4' : 'blue.7'}
+              >
+                Esqueceu sua senha?
               </Anchor>
             </Group>
-            <Button fullWidth mt="xl" size="md" radius="md">
+            <Button 
+              fullWidth 
+              mt="xl" 
+              size="md" 
+              radius="md"
+              color={isDark ? 'blue.6' : 'blue.7'}
+            >
               Login
             </Button>
           </Stack>
-   
         </Paper>
-      </div>
+      </Box>
 
-      {/* Coluna da Direita: Container da imagem */}
-      <div
+      {/* Coluna da Direita: Container da imagem - SEM ALTERAÇÕES NA IMAGEM */}
+      <Box
         style={{
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: '#fff',
+          backgroundColor: isDark ? '#1a1b1e' : '#fff', // Apenas o fundo muda
+          transition: 'background-color 0.3s ease',
         }}
       >
         <img
@@ -110,7 +187,7 @@ export default function Login() {
             objectFit: 'cover',
           }}
         />
-      </div>
+      </Box>
     </SimpleGrid>
   );
 }
